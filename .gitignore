@@ -1,0 +1,24 @@
+# Local handoffs, artifacts and runtime state
+/handoff-live/
+/Constellation-Live-Voice-Owner-Handoff-*.zip
+/panel/
+/output/
+/logs/
+/profiles/
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+*.bin
+*.dpapi
+*.sqlite*
+*.db*
+*.jsonl
+*.log
+*.zip
+*.7z
+*.chd
+*.exe
+*.dll
+*.lnk

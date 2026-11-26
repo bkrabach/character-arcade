@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Character Arcade · Playfield</title>
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="presentation.css">
+<script defer src="kit.js"></script><script defer src="feedback_capture.js"></script><script defer src="scenes.js"></script><script defer src="main.js"></script><script defer src="input.js"></script><script defer src="collections.js"></script><script defer src="realtime.js"></script><script defer src="presentation.js"></script></head>
+<body class="playfield" style="isolation:isolate" data-host="bit" data-layout="focus" data-activity="idle">
+<header><strong class="brand"><i aria-hidden="true"></i>Character Arcade</strong><span class="rule"></span><span id="signal">CONNECTING</span></header>
+<main><section class="stage" aria-label="Character environment"><canvas id="scene" aria-hidden="true"></canvas>
+<div class="stageTop"><span class="badge" id="location">NODE 01 / THE GRID</span></div>
+<div class="exhibit" id="exhibit"><div class="projection"><img id="art" alt="" hidden><video id="clip" muted playsinline preload="none" hidden></video><span id="placeholder" aria-hidden="true">◇</span></div><small id="medium">LIGHT PROJECTION</small></div>
+<div class="identity"><span class="tag" id="resident">RESIDENT 01</span><div class="host-name"><h1 id="identity">Bit</h1><span class="voice-meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></div><p id="intro">One signal. Two possibilities.</p></div>
+<section class="conversation" aria-label="Host captions"><div class="strip"><i class="wave" aria-hidden="true"></i><span id="channel">BINARY UPLINK</span><span id="activityLabel">Standby</span></div><p id="reply" role="status">Move the stick to browse.</p></section></section>
+<section class="console" aria-label="Game library"><p id="selectionStatus" class="sr-only" role="status" aria-atomic="true">Connecting…</p>
+<div class="rack"><div class="strip"><span id="shelfTitle">On the shelf</span><span id="browseAxis">← → Games · ↑ ↓ Letters</span></div><div id="hostShelf" aria-label="Host recommendations" hidden></div><div class="browse-lanes"><div id="neighbors" role="group" aria-label="Nearby games"></div><div id="letterRail" role="group" aria-label="Title index"></div></div></div>
+<div class="actions"><button id="launch" disabled>Start game</button><button id="preview" type="button">Preview</button><button id="ptt" type="button">Talk to host</button></div></section></main>
+<footer><div class="legend" aria-label="Cabinet controls"><span><i class="stick" aria-hidden="true"></i><b>Browse</b></span><span><button id="detailsButton" type="button" title="Cyan · P1 lower row, first button" aria-haspopup="dialog"><i class="key k1" aria-hidden="true">1</i> Details</button></span><span title="Red · P1 lower row, second button"><i class="key k2">2</i>Back</span><span title="Lime · player-one Start"><i class="key k3">P1 Start</i>Play</span><span title="P1 upper row, first button · F2 on keyboard"><i class="key">5</i>Menu</span><span class="pagekey" title="Orange · P1 upper right"><i class="key">8</i>Page Up</span><span class="pagekey" title="Orange · P1 lower right"><i class="key">4</i>Page Down</span><span><i class="talkKey" aria-hidden="true"></i>Top center <b>Talk / end</b></span></div><span id="notice" role="status">Local cabinet</span></footer>
+<dialog id="panelMenu" aria-labelledby="menuTitle">
+  <div class="strip"><span id="menuTitle">Cabinet menu</span></div>
+  <div class="menu-grid" id="menuChoices">
+    <button id="collectionButton" autofocus>Collections</button><button id="browse">Find a game</button>
+    <button id="favoritesButton">Favorites</button><button id="hostMenu">Choose host</button>
+  </div>
+  <p class="hint">Stick: move · B1: choose · B2 / Esc: back · P1 Start: play from the game shelf</p>
+</dialog>
+<dialog id="gameInfo" aria-labelledby="infoTitle"><div class="strip">GAME DETAILS</div><h2 id="infoTitle">Selected game</h2><div id="meta" class="meta"></div><p id="infoMeta"></p><div id="infoActions" class="menu-grid"><button id="detailsStart" disabled>Start game</button><button id="favoriteToggle">Add to favorites</button><button id="playlistDetails">Add to collection</button><button id="brokenToggle">Mark broken</button></div><p id="infoStatus" role="status"></p><p id="infoDescription"></p></dialog>
+<dialog id="gamePlaylists" aria-labelledby="gamePlaylistsTitle"><div class="strip">PLAYLISTS<button data-close>Back</button></div><h2 id="gamePlaylistsTitle"></h2><p id="gamePlaylistsStatus" role="status"></p><div id="gamePlaylistChoices"></div><button id="saveGamePlaylists">Save memberships</button></dialog>
+<dialog id="hostDesk" aria-labelledby="hostTitle"><div class="strip">HOST CHANNEL<button data-close>Back</button></div><h2 id="hostTitle">Choose your host</h2><label for="host">Resident</label><select id="host"><option value="bit">Bit</option><option value="party">Scout</option><option value="raster">Raster</option></select><p class="hint">Move left or right to tune to a different world. Back returns to the menu.</p></dialog>
+<dialog id="options" aria-labelledby="optionsTitle"><div class="strip">CABINET SETUP<button data-close>Back</button></div><h2 id="optionsTitle">Panel & sound</h2>
+<div class="prefs"><label for="startupPref">Start on</label><select id="startupPref"><option value="first">First game</option><option value="last">Last selection</option><option value="random">Random game</option></select>
+<label for="scopePref">Startup library</label><select id="scopePref"><option value="all">All games</option><option value="last">Last scope</option></select>
+<label for="layoutPref">Shelf layout</label><select id="layoutPref"><option value="auto">Host's choice</option><option value="focus">Focus</option><option value="tiles">Tiles</option><option value="wheel">Wheel</option></select>
+<label for="attractPref">When idle</label><select id="attractPref"><option value="off">Stay here</option><option value="browse">Browse games</option><option value="video">Fullscreen previews</option></select>
+<label for="volumePref">Windows master volume</label><input id="volumePref" type="range" min="0" max="100" disabled></div>
+<p class="hint">P1 lower row: first (cyan) opens game Details or chooses the focused item. The second (red) goes Back. B5 opens the cabinet menu. B8 pages up; B4 pages down. P1 Start plays from the game shelf. Top center starts or ends a host call.</p><p class="hint">Move the stick to choose; left and right adjust settings. Select opens the panel keyboard in search fields. F2 opens the cabinet menu from a keyboard.</p><button id="quit">End cabinet session…</button></dialog>
+<dialog id="library" aria-label="Find a game"><div class="strip">GAME DIRECTORY<button data-close>Back</button></div><input id="search" aria-label="Filter games" placeholder="Find a title, ROM or genre…" autocomplete="off"><p id="searchCount" role="status"></p><div id="results"></div><div class="strip"><button id="resultsPrev" type="button">Previous page</button><button id="resultsNext" type="button">Next page</button></div></dialog>
+<dialog id="end" aria-labelledby="endTitle"><h2 id="endTitle">End cabinet session?</h2><p>This closes Character Arcade.</p><button data-close autofocus>Keep browsing</button> <button id="confirmQuit">End session</button></dialog>
+<dialog id="panelKeys" aria-label="Panel keyboard"><div class="strip">PANEL KEYBOARD<button data-close>Cancel</button></div><p id="keyDraft" aria-live="polite"></p><div class="grid-keys" id="keys"></div></dialog>
+<dialog id="feedbackCapture" aria-labelledby="feedbackCaptureTitle" aria-describedby="feedbackCaptureHint">
+  <h2 id="feedbackCaptureTitle">Attach a cabinet screenshot?</h2>
+  <p id="feedbackCaptureHint" class="hint">Choose this Character Arcade tab in the browser picker. Only one image of the cabinet page will be saved with your feedback. No audio will be captured.</p>
+  <button id="feedbackCaptureCancel" type="button" autofocus>Cancel</button>
+  <button id="feedbackCaptureAllow" type="button">Choose this tab</button>
+</dialog></body></html>
